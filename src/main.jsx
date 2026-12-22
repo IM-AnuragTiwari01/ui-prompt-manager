@@ -20,6 +20,7 @@ function App() {
   const [selectedProjectId, setSelectedProjectId] = useState('');
   const [promptDraft, setPromptDraft] = useState({ prompt: '', project_id: '' });
   const [projectDraft, setProjectDraft] = useState({ name: '', description: '' });
+  const [createdProject, setCreatedProject] = useState(null);
   const [editingPrompt, setEditingPrompt] = useState(false);
   const [editingProjectId, setEditingProjectId] = useState(null);
   const [search, setSearch] = useState('');
@@ -145,6 +146,7 @@ function App() {
           name: projectDraft.name.trim(),
           description: projectDraft.description.trim(),
         });
+        setCreatedProject(created);
         setSelectedProjectId(created.id);
         setProjectDraft({ name: '', description: '' });
         showNotice('Project created');
@@ -324,6 +326,11 @@ function App() {
                 <label htmlFor="project-description">Description</label>
                 <textarea id="project-description" required value={projectDraft.description} onChange={event => setProjectDraft({ ...projectDraft, description: event.target.value })} placeholder="What are you organizing in this project?" />
                 <div className="form-actions"><button className="primary" disabled={saving || !projectDraft.name.trim() || !projectDraft.description.trim()}>{saving ? 'Saving…' : editingProjectId ? 'Save changes' : 'Create project'} <Save size={15} /></button>{editingProjectId && <button type="button" className="secondary" onClick={() => { setEditingProjectId(null); setProjectDraft({ name: '', description: '' }); }}>Cancel</button>}</div>
+                {createdProject?.id && <div className="project-id-card" role="status">
+                  <div><span className="eyebrow">PROJECT CREATED</span><b>{createdProject.name}</b></div>
+                  <code>{createdProject.id}</code>
+                  <button type="button" className="secondary" onClick={() => copy(createdProject.id)}><Copy size={15} /> Copy ID</button>
+                </div>}
               </form>
               <section className="project-list">
                 <div className="section-head"><div><h3>All projects</h3><p>{projects.length} projects · inactive items can be restored</p></div></div>
