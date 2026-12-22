@@ -6,3 +6,65 @@
 .project-id-card{display:grid;gap:10px;margin-top:18px;padding:16px;border-radius:14px;background:#e9edf4;box-shadow:inset 3px 3px 7px #cbd1dc,inset -3px -3px 7px #fff}.project-id-card>div{display:grid;gap:6px}.project-id-card>div>b{font:700 12px Manrope,sans-serif;color:#414b5f}.project-id-card code{overflow-wrap:anywhere;font-size:10px;line-height:1.5;color:#657087}.project-id-card .secondary{justify-self:start}
 @media(max-width:950px){.management-layout{grid-template-columns:1fr}.compact-form{position:static}}
 @media(max-width:700px){.project-filter{align-items:flex-start;flex-wrap:wrap}.project-filter select{min-width:0;flex:1}.project-filter .state-pill{margin-left:0}.project-card-heading{align-items:flex-start}.project-card-heading .state-pill{margin-left:auto}.project-card-actions{gap:13px}.prompt-editor-textarea{height:260px}}
+@media(max-width:700px){
+  .app{display:block;min-height:100dvh}
+  .sidebar{position:fixed;inset:auto 0 0;width:100%;height:calc(68px + env(safe-area-inset-bottom));padding:5px 8px calc(5px + env(safe-area-inset-bottom));flex-direction:row;align-items:stretch;background:#e9edf4;border-top:1px solid #dce1e9;box-shadow:0 -5px 18px #cbd1dc66;z-index:10}
+  .sidebar>.brand,.sidebar>.workspace,.sidebar>.nav-label,.sidebar-bottom{display:none}
+  .sidebar nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:4px}
+  .sidebar nav button,.sidebar nav button:not(.nav-active),.sidebar nav button.nav-active{height:auto;min-height:52px;min-width:0;padding:5px 2px;flex-direction:column;justify-content:center;gap:4px;font-size:9px;line-height:1.15;text-align:center;white-space:nowrap}
+  .sidebar nav button svg{width:19px;height:19px;flex:none}
+  .sidebar nav .nav-count{display:none}
+  .topbar{position:sticky;top:0;z-index:5;height:58px;padding:0 15px;background:#e9edf4ee;backdrop-filter:blur(12px)}
+  .content{padding:25px 16px calc(88px + env(safe-area-inset-bottom))}
+  .page-heading{gap:16px;margin-bottom:25px}
+  .page-heading h1{font-size:27px;letter-spacing:-1px}
+  .page-heading p{font-size:12px;line-height:1.55}
+  .page-heading>.primary{align-self:stretch}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:30px}
+  .stat-card{min-height:112px;padding:14px}
+  .stat-card:last-child{grid-column:1/-1}
+  .stat-card strong{font-size:22px}
+  .stat-card strong.stat-date{font-size:16px}
+  .prompt-grid{gap:13px}
+  .editor-card,.detail-card{padding:16px;border-radius:14px}
+  .editor-top{align-items:flex-start;gap:10px;margin-bottom:20px}
+  .editor-top>.soft-pill{flex-shrink:0}
+  .compact-form input,.compact-form textarea,.editor-card select,.project-filter select,.auth-card input{font-size:16px}
+  .compact-form input,.editor-card select{min-height:46px}
+  .compact-form textarea{min-height:100px}
+  .prompt-editor-textarea{height:260px;padding:14px;font-size:16px}
+  .editor-footer{gap:9px}
+  .editor-footer .primary,.editor-footer .secondary,.form-actions .primary,.form-actions .secondary{min-height:44px;padding:11px 13px}
+  .form-actions{align-items:stretch}
+  .project-card{padding:13px}
+  .project-card-heading{gap:9px}
+  .project-card-heading .item-info p{overflow-wrap:anywhere}
+  .project-card-actions{gap:9px 15px}
+  .project-card-actions button,.detail-actions button{min-height:38px}
+  .project-filter{margin-top:0}
+  .project-filter label{width:100%}
+  .project-filter select{width:100%;min-height:44px}
+  .project-filter .state-pill{margin:0}
+  .library-layout{gap:16px}
+  .search-row{gap:8px}
+  .searchbox{min-height:44px}
+  .searchbox input{font-size:16px}
+  .library-item{min-height:70px;padding:11px;gap:9px}
+  .detail-actions{align-items:stretch}
+  .detail-actions>*{flex:1 1 auto}
+  .prompt-detail{font-size:13px}
+  .toast{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));left:12px;justify-content:center;text-align:center}
+  .auth-shell{min-height:100dvh}
+  .auth-panel{padding:18px}
+  .auth-card{padding:24px}
+  .auth-card input{min-height:46px}
+}
+@media(max-width:380px){
+  .content{padding-right:13px;padding-left:13px}
+  .sidebar{padding-right:4px;padding-left:4px}
+  .sidebar nav{gap:2px}
+  .sidebar nav button,.sidebar nav button:not(.nav-active),.sidebar nav button.nav-active{font-size:8px}
+  .page-heading h1{font-size:25px}
+  .section-head h3{font-size:14px}
+  .result-count{font-size:8px}
+}
