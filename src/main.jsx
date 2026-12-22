@@ -61,7 +61,9 @@ function App() {
     }
   }
 
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => {
+    if (user) loadData();
+  }, [user]);
 
   const activeProjects = useMemo(() => projects.filter(project => project.is_active), [projects]);
   const selectedProject = projects.find(project => project.id === selectedProjectId);
