@@ -1,6 +1,6 @@
 # Prompt Studio frontend
 
-A React + Vite neumorphic frontend for the FastAPI project in the parent folder.
+A React + Vite frontend for the FastAPI project in the parent folder. It organizes prompts by project and supports restoring inactive projects and prompts.
 
 ## Run it
 
@@ -9,15 +9,15 @@ A React + Vite neumorphic frontend for the FastAPI project in the parent folder.
 3. Copy `.env.example` to `.env` (optional) and set `VITE_API_URL` to your FastAPI base URL. Default: `http://localhost:8000`.
 4. Start the backend, then run `npm run dev`.
 
-## API endpoints used
+## API client and endpoints
 
-- `POST /user/register-user`
-- `POST /user/login-user`
-- `GET /prompt/all-prompts`
-- `POST /prompt/upload-prompt`
-- `GET /prompt/get-latest-prompt`
+Requests use the shared Axios client in `src/api.js`. Configure its base URL with `VITE_API_URL`; the default is `http://localhost:8000`.
 
-The prompt endpoints in the supplied backend do not currently require or validate the login token. The UI login is connected to the existing user endpoints, but it does not imply that prompt data is user-scoped.
+- Authentication: `POST /user/register-user`, `POST /user/login-user`
+- Projects: `GET /project/all-projects`, `GET /project/get-project/{id}`, `POST /project/add-project`, `PUT /project/update-project/{id}`, `DELETE /project/delete-project/{id}`, `POST /project/restore-project/{id}`
+- Prompts: `GET /prompt/all-prompts`, `GET /prompt/get-prompt/{id}`, `GET /prompt/get-latest-prompt`, `POST /prompt/upload-prompt`, `PUT /prompt/update-prompt/{id}`, `DELETE /prompt/delete-prompt/{id}`, `POST /prompt/restore-prompt/{id}`
+
+Prompt creation requires an active `project_id`. Inactive projects and prompts are shown in the UI with restore actions. Restoring a project also reactivates all its prompts according to the current backend behavior. The UI login remains connected to the user endpoints; as currently implemented by the backend, it does not imply that prompt data is authenticated or user-scoped.
 
 ## CORS
 
